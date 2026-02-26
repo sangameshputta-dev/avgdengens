@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wagar Leaderboard</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  text-align:center;
+}
+
+h1{
+  padding:20px;
+  font-size:40px;
+  color:#00ffd5;
+}
+
+table{
+  margin:20px auto;
+  border-collapse:collapse;
+  width:90%;
+  max-width:800px;
+  background:#111;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #333;
+}
+
+th{
+  background:#00ffd5;
+  color:black;
+}
+
+tr:hover{
+  background:#222;
+}
+
+.top1{ color:gold; font-weight:bold; }
+.top2{ color:silver; font-weight:bold; }
+.top3{ color:#cd7f32; font-weight:bold; }
+
+footer{
+  margin-top:20px;
+  padding:10px;
+  font-size:14px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏆 Wagar Leadership Board</h1>
+
+<table id="leaderboard">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Player</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<footer>Auto updating leaderboard</footer>
+
+<script>
+// === EDIT THIS WITH YOUR GOOGLE SHEET CSV LINK ===
+const sheetURL = "PASTE_YOUR_GOOGLE_SHEET_CSV_LINK_HERE";
+
+fetch(sheetURL)
+  .then(res => res.text())
+  .then(data => {
+    const rows = data.split("\n").slice(1);
+    let players = rows.map(r => {
+      const cols = r.split(",");
+      return {name: cols[0], score: parseInt(cols[1])};
+    });
+
+    players.sort((a,b)=> b.score - a.score);
+
+    const tbody = document.querySelector("#leaderboard tbody");
+
+    players.forEach((p,index)=>{
+      const row = document.createElement("tr");
+
+      if(index===0) row.classList.add("top1");
+      if(index===1) row.classList.add("top2");
+      if(index===2) row.classList.add("top3");
+
+      row.innerHTML = `
+        <td>${index+1}</td>
+        <td>${p.name}</td>
+        <td>${p.score}</td>
+      `;
+
+      tbody.appendChild(row);
+    });
+  });
+</script>
+
+</body>
+</html>
